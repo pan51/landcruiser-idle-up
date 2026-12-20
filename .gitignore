@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+# automatische Kopien der im Chat gesendeten Dateien
+Claude outputs/
+# KiCad-Sicherungen und Sperrdateien
+*-backups/
+*.kicad_prl
+~*.lck
+fp-info-cache
