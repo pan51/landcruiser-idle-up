@@ -52,7 +52,7 @@ Wichtige Fehlercodes des Steuergeräts (Toyota-Handbücher 1GR-FE/2GR-FE): P2122
 
 ### Anschluss über Y-Adapter
 
-Das Modul wird über ein Adapterkabel mit Original-Pedalstecker und -buchse eingeschleift, ohne den Kabelbaum zu schneiden. Der Deutsch-DTM-Stecker sitzt im Kabel, auf der Platine sitzt ein Molex Micro-Fit 3.0 (2 × 6).
+Das Modul wird über ein Y-Kabel mit Pedalstecker und Pedalbuchse eingeschleift, ohne den Kabelbaum zu schneiden. Zum Modul führt ein Molex-Micro-Fit-3.0-Stecker (43025-1200, 2 × 6), der in J1 auf der Platine passt. Wie das Kabel gebaut wird, steht im Abschnitt „Y-Kabel bauen“.
 
 | J1-Pin | Signal | Richtung |
 | --- | --- | --- |
@@ -74,6 +74,68 @@ VCPA, VCP2, EPA und EPA2 laufen im Adapter 1:1 vom Pedal zum Steuergerät. Das M
 Folge: Das Modul misst gegen Karosseriemasse, das Steuergerät gegen EPA. Beim Durchreichen hebt sich ein Masseversatz auf. Die Anhebung selbst ändert sich aber um etwa den Versatz (bei 0,2 V Versatz rund 0,16 V), und der Versatz schwankt mit dem Windenstrom. Das galt bis Rev. D1 und gilt weiter, wenn J1-5 offen bleibt.
 
 **Rev. E:** J1-5 ist der EPA-Messeingang. Die LED hängt über den Treiber Q3 an J1-4; ein Kurzschluss der LED-Leitung nach Masse oder 12 V kann das Relais nicht mehr schalten.
+
+### Y-Kabel bauen
+
+Ein fertiges Kabel gibt es nicht. Das Y-Kabel wird aus zwei Toyota-Pedalsteckern und einem Molex-Stecker gebaut. Es steckt zwischen Pedal und Fahrzeugkabelbaum; der Kabelbaum bleibt unverändert, und ohne Kabel ist das Fahrzeug im Originalzustand.
+
+**Belegung des Pedalsteckers.** Laut Toyota-Reparaturhandbuch 2GR-FE, Seite ES-351 (Stecker A17, Kabelbaumseite; online bei manualslib.com); für den 1GR-FE mit derselben Pedalauswertung gleich erwartet:
+
+| Pin | Signal | Bedeutung |
+| --- | --- | --- |
+| 1 | VCP2 | 5 V Versorgung Sensor 2 |
+| 2 | EPA2 | Masse Sensor 2 |
+| 3 | VPA2 | Signal Sensor 2 |
+| 4 | VCPA | 5 V Versorgung Sensor 1 |
+| 5 | EPA | Masse Sensor 1 |
+| 6 | VPA | Signal Sensor 1 |
+
+Für den GRJ78 ist diese Belegung nicht belegt. Vor dem Bau messen (Schritt 1 unten).
+
+**Teile**
+
+| Menge | Teil | Hinweis |
+| --- | --- | --- |
+| 1 Satz | 6-poliger Toyota-Pedalstecker, Stecker und Buchse (Sumitomo TS 025, für FJ Cruiser 1GR-FE unter 90980-12303 geführt), mit Kontakten und Dichtungen | Vorher am Fahrzeug mit dem Original vergleichen. Erhältlich als Satz bei eBay oder AliExpress, oder mit angecrimpten Leitungen („Pigtail“) bei Ballenger Motorsports |
+| 1 | Molex 43025-1200, Micro-Fit-3.0-Buchsengehäuse 2 × 6 | Gegenstück zu J1 |
+| 12 | Molex 43030-0007, Crimpkontakt für 0,2–0,5 mm² | einige Reserve |
+| ca. 6 m | FLRY-B 0,5 mm² in mehreren Farben | |
+| 1 | Sicherungshalter fliegend mit 1-A-Flachsicherung | in J1-1, nah an der Abgriffstelle |
+| je 1 | Kippschalter (gegen Masse schaltend), LED ohne Vorwiderstand | Der Vorwiderstand sitzt auf der Platine (3,3 kΩ, ca. 3 mA) |
+| | Schrumpfschlauch, Gewebeband | |
+
+Werkzeug: Crimpzange für Micro-Fit und für TS-025-Kontakte (zur Not eine Crimpzange für offene Kontakte 0,25–1,5 mm²), Multimeter, Ausstechnadel für Steckkontakte.
+
+**Verdrahtung**
+
+| Von (Pedalseite, Stecker ins Pedal) | Nach (Fahrzeugseite, Buchse für den Kabelbaum) | Abzweig zum Modul |
+| --- | --- | --- |
+| Pin 6 VPA | – (aufgetrennt) | J1-7 |
+| – | Pin 6 VPA | J1-11 |
+| Pin 3 VPA2 | – (aufgetrennt) | J1-8 |
+| – | Pin 3 VPA2 | J1-12 |
+| Pin 4 VCPA | Pin 4 VCPA, durchgehend | J1-9 |
+| Pin 1 VCP2 | Pin 1 VCP2, durchgehend | J1-10 |
+| Pin 5 EPA | Pin 5 EPA, durchgehend | J1-5 |
+| Pin 2 EPA2 | Pin 2 EPA2, durchgehend | kein Abzweig |
+
+Weitere Leitungen an J1: J1-1 +12 V Zündung über 1-A-Sicherung, J1-2 Fahrzeugmasse, J1-3 Schalter (andere Seite an Masse), J1-4 LED-Anode (Kathode an Masse), J1-6 Handbremskontakt (schließt bei angezogener Handbremse gegen Masse).
+
+Die Pinnummern stehen auf dem Molex-Gehäuse eingeprägt. Vor dem Crimpen mit der Beschriftung von J1 auf der Platine vergleichen.
+
+Hinweise:
+
+- Die durchgehenden Leitungen nicht auftrennen, sondern abisolieren und den Abzweig anlöten oder anspleißen, dann schrumpfen. So hängt die Funktion des Pedals nie an einer Verbindung zum Modul.
+- Die Strecke Pedal–Steuergerät im Y-Kabel kurz halten (20–30 cm), die Abzweigleitung zum Modul nach Einbauort (typisch 0,5–1 m). VPA und VPA2 jeweils mit ihrer EPA-Leitung verdrillen.
+- +12 V und Masse für das Modul nicht aus dem Pedalstecker nehmen, sondern von einer Zündungsplus-Quelle mit eigener Sicherung und von einem Massepunkt der Karosserie.
+
+**Schritte**
+
+1. **Belegung am Fahrzeug messen.** Stecker am Pedal lassen, Zündung ein, mit Rückseiten-Messspitzen gegen Karosseriemasse messen: VCPA und VCP2 ca. 5 V; VPA bei losgelassenem Pedal 0,5–1,1 V, getreten 2,6–4,5 V; VPA2 losgelassen 1,2–2,0 V, getreten 3,4–5,0 V; EPA und EPA2 nahe 0 V. Weicht die Belegung von der Tabelle ab, die Verdrahtung nach der Messung richten.
+2. **Kabel bauen** nach der Tabelle oben.
+3. **Durchgang prüfen** (Kabel nicht im Fahrzeug): jede durchgehende Leitung Pedalseite–Fahrzeugseite und zum Abzweig; VPA Pedalseite nur mit J1-7, VPA Fahrzeugseite nur mit J1-11, entsprechend VPA2 mit J1-8 und J1-12; kein Schluss zwischen Leitungen.
+4. **Ohne Modul im Fahrzeug testen.** In einen zweiten Micro-Fit-Stecker zwei Brücken setzen: 7–11 und 8–12. Damit ist das Kabel elektrisch wie das Original. Y-Kabel einstecken, Prüfstecker in den Modulabzweig, Motor starten und fahren: Gas normal, keine Warnleuchte, keine Fehlercodes P2120–P2138.
+5. **Erst dann das Modul anschließen** und mit dem Labortest (Abschnitt „Inbetriebnahme und Tests“) weitermachen.
 
 ## Systemarchitektur
 
@@ -479,6 +541,7 @@ Kalibrieren, Idle-up im Stand unter Last (Licht, Gebläse, Winde) prüfen, Drehz
 - [x] LED-Treiber und EPA-Messung in der Platine (Rev. E)
 - [ ] D2 und J1 im JLC-BOM-Tool wählen, Platine Rev. E bestellen
 - [ ] EPA-Wert unter Windenlast in der Debug-Ausgabe prüfen
+- [ ] Belegung des Pedalsteckers am GRJ78 messen, Y-Kabel bauen und mit Prüfstecker testen
 - [ ] Handbremsenkontakt am Fahrzeug festlegen (eigener Mikroschalter empfohlen) und Spannungen messen
 - [ ] Pedalspannungen am GRJ78 messen, Grenzwerte in config.h anpassen
 - [ ] Gehäuse drucken und Passung prüfen
