@@ -58,12 +58,13 @@ Alle Reaktionszeiten liegen deutlich unter der Fehlererkennung des Motorsteuerge
 
 1. Erlischt durch den Einbau die Betriebserlaubnis (§ 19 Abs. 2 StVZO)? Ist damit eine Begutachtung nach § 21 StVZO nötig, oder reicht eine Änderungsabnahme?
 2. **EMV:** Ist ein Prüfbericht nach UN-Regelung Nr. 10 für das Modul (als elektrische/elektronische Unterbaugruppe) aus einem akkreditierten Labor erforderlich? Welche Prüfungen genau (Störaussendung, Störfestigkeit, Transienten)? Gibt es eine Alternative, etwa eine Prüfung am Fahrzeug?
-3. **Funktionssicherheit:** Reicht die Fehlerbetrachtung im Designdokument? In welcher Form wird sie erwartet? Ist ein Funktionsnachweis am Fahrzeug nötig (z. B. Fehlercodes auslesen, Abschalten beim Lösen der Handbremse vorführen)?
-4. **Freigabebedingungen:** Genügt die Handbremse, oder wird zusätzlich eine Abfrage von Leerlaufstellung des Getriebes, Kupplung oder Geschwindigkeit verlangt?
-5. Wird eine Begrenzung der Anhebung in Hardware gefordert (unabhängig vom Mikrocontroller)?
-6. Sind Nachweise zu Abgas oder Geräusch nötig, obwohl sich nur der Leerlauf im Stand ändert?
-7. Gibt es Anforderungen an Einbauort, Befestigung, Kabelführung, Absicherung oder Kennzeichnung des Moduls?
-8. Wie würde der Eintrag lauten, was kostet die Abnahme, und was soll zum Termin mitgebracht werden?
+3. **EMV-Nachweis ohne E-Zeichen:** Eine Typgenehmigung beim KBA (E-Prüfzeichen) ist für ein Einzelstück nicht verhältnismäßig. Wird ein R10-Prüfbericht eines akkreditierten Labors ohne KBA-Genehmigung als EMV-Nachweis für die Einzelabnahme anerkannt? Muss das Labor zugleich Technischer Dienst sein?
+4. **Funktionssicherheit:** Reicht die Fehlerbetrachtung im Designdokument? In welcher Form wird sie erwartet? Ist ein Funktionsnachweis am Fahrzeug nötig (z. B. Fehlercodes auslesen, Abschalten beim Lösen der Handbremse vorführen)?
+5. **Freigabebedingungen:** Genügt die Handbremse, oder wird zusätzlich eine Abfrage von Leerlaufstellung des Getriebes, Kupplung oder Geschwindigkeit verlangt?
+6. Wird eine Begrenzung der Anhebung in Hardware gefordert (unabhängig vom Mikrocontroller)?
+7. Sind Nachweise zu Abgas oder Geräusch nötig, obwohl sich nur der Leerlauf im Stand ändert?
+8. Gibt es Anforderungen an Einbauort, Befestigung, Kabelführung, Absicherung oder Kennzeichnung des Moduls?
+9. Wie würde der Eintrag lauten, was kostet die Abnahme, und was soll zum Termin mitgebracht werden?
 
 ## Notizen
 
